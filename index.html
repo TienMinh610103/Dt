@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Neon Bio</title>
+<style>
+body {
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.neon {
+  font-size: 40px;
+  color: #0ff;
+  text-align: center;
+  text-shadow:
+    0 0 5px #0ff,
+    0 0 20px #0ff,
+    0 0 40px #0ff;
+}
+
+/* con trỏ nhấp nháy */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  background: #0ff;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% {opacity: 1;}
+  25%, 75% {opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+  <div class="neon">
+    <span id="text"></span><span class="cursor"></span>
+  </div>
+
+<script>
+const texts = [
+  "Tien Minh",
+  "Poor Coder",
+  "Coding at night"
+];
+
+let i = 0;
+let j = 0;
+let isDeleting = false;
+
+function type() {
+  let current = texts[i];
+  
+  if (isDeleting) {
+    j--;
+  } else {
+    j++;
+  }
+
+  document.getElementById("text").innerText = current.substring(0, j);
+
+  let speed = isDeleting ? 50 : 100;
+
+  if (!isDeleting && j === current.length) {
+    speed = 1000;
+    isDeleting = true;
+  } else if (isDeleting && j === 0) {
+    isDeleting = false;
+    i = (i + 1) % texts.length;
+    speed = 300;
+  }
+
+  setTimeout(type, speed);
+}
+
+type();
+</script>
+
+</body>
+</html>
